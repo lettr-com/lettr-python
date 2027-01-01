@@ -63,6 +63,7 @@ from ._types import (
     CampaignEventPage,
     CampaignPage,
     CampaignStats,
+    DataRegion,
     DkimInfo,
     DmarcValidationResult,
     DnsProvider,
@@ -162,6 +163,7 @@ __all__ = [
     "CampaignEventPage",
     "CampaignPage",
     "CampaignStats",
+    "DataRegion",
     "DkimInfo",
     "DmarcValidationResult",
     "DnsProvider",
@@ -296,6 +298,7 @@ class Lettr:
         return AuthCheck(
             team_id=data["team_id"],
             timestamp=data["timestamp"],
+            region=data.get("region"),
         )
 
     def close(self) -> None:

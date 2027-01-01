@@ -76,12 +76,21 @@ class HealthCheck:
     timestamp: str
 
 
+DataRegion = Literal["eu", "us"]
+"""The data region of a team's account.
+
+It says where the team's mail is sent and received; DNS records, the Sandbox
+domain and inbound mail servers follow it.
+"""
+
+
 @dataclass
 class AuthCheck:
     """Response from the auth check endpoint."""
 
     team_id: int
     timestamp: str
+    region: DataRegion | None = None
 
 
 @dataclass
