@@ -40,13 +40,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      # setup-python has no 3.8 or 3.9 build for the current ubuntu-latest
+      # image; uv brings its own interpreter for every supported version.
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
-          cache: "pip"
 
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: |
+          uv venv
+          uv pip install -e ".[dev]"
 
       - name: Run tests
-        run: pytest
+        run: uv run --no-project pytest
