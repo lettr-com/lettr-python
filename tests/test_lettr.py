@@ -54,12 +54,28 @@ class TestLettrAuthCheck:
     def test_auth_check(self) -> None:
         client = Lettr("lttr_test")
         client._client.get = MagicMock(
+            return_value={
+                "data": {"team_id": 1, "region": "eu", "timestamp": "2024-01-15T10:30:00Z"}
+            }
+        )
+
+        result = client.auth_check()
+        assert isinstance(result, AuthCheck)
+        assert result.team_id == 1
+        assert result.region == "eu"
+        assert result.timestamp == "2024-01-15T10:30:00Z"
+        client._client.get.assert_called_once_with("/auth/check")
+        client.close()
+
+    def test_auth_check_without_region(self) -> None:
+        client = Lettr("lttr_test")
+        client._client.get = MagicMock(
             return_value={"data": {"team_id": 1, "timestamp": "2024-01-15T10:30:00Z"}}
         )
 
         result = client.auth_check()
         assert isinstance(result, AuthCheck)
         assert result.team_id == 1
+        assert result.region is None
         assert result.timestamp == "2024-01-15T10:30:00Z"
-        client._client.get.assert_called_once_with("/auth/check")
         client.close()

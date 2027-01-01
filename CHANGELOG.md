@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `region` on the auth check response. `auth_check()` now returns the data region of the key's team (`"eu"` or `"us"`), typed as the new `DataRegion`. It is `None` when the API does not send it.
+
 ## [1.7.0] - 2026-09-22
 
 Lettr now owns the schedule for scheduled emails. It used to hand them straight to SparkPost, so the "scheduled transmission" was the provider's object and the provider's id was the only id there was. SparkPost retired per-transmission GET and DELETE, which would have taken read and cancel down with it, so Lettr keeps the email itself and only hands it over when it is due. That moves the id, adds a second one, and gives cancel something to return - so this release is **not** purely additive.
